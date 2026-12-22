@@ -15,3 +15,8 @@ The recipient address is set in the Web3Forms dashboard.
 ## Editing
 
 Edit the HTML directly and push to `main`. Vercel deploys every push automatically.
+
+## Cache busting
+
+Every page links `site.css` and `site.js` with a `?v=` content hash so visitors always get the current files.
+If you edit either file by hand, change the `?v=` value on all six pages (any new value works).
