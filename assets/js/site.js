@@ -30,19 +30,20 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Contact form: sends through Formspree once the form ID is set.
+  // Contact form: sends through Web3Forms once the access key is set.
   // Until then it falls back to opening an email to support@temotutech.co.nz.
   var form = document.getElementById('contact-form');
   if (form) {
     var status = form.querySelector('.form-status');
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (form.querySelector('[name="_gotcha"]').value) return; // spam trap
+      if (form.querySelector('[name="botcheck"]').checked) return; // spam trap
       var data = new FormData(form);
       var action = form.getAttribute('action') || '';
+      var key = (form.querySelector('[name="access_key"]') || {}).value || '';
       var button = form.querySelector('button[type="submit"]');
 
-      if (action.indexOf('YOUR_FORM_ID') !== -1) {
+      if (key.indexOf('YOUR_') === 0) {
         var subject = 'Website enquiry: ' + (data.get('topic') || 'General');
         var body = 'Name: ' + data.get('name') + '\nEmail: ' + data.get('email') +
           '\nPhone: ' + (data.get('phone') || '') + '\n\n' + data.get('message');
@@ -55,8 +56,9 @@
       status.className = 'form-status';
       status.textContent = 'Sending…';
       fetch(action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-        .then(function (r) {
-          if (!r.ok) throw new Error('send failed');
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.success) throw new Error('send failed');
           form.reset();
           status.className = 'form-status ok';
           status.textContent = 'Thanks, your message is on its way. We will be in touch shortly.';
