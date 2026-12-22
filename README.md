@@ -9,9 +9,8 @@ Static website for Te Motu Technologies Ltd, hosted on Vercel.
 
 ## Contact form
 
-The form posts to Web3Forms. Replace `YOUR_WEB3FORMS_KEY` in `contact.html` with the access key
-from web3forms.com (created against support@temotutech.co.nz). Enquiries are emailed to that address.
-Until then, submitting the form opens an email to support@temotutech.co.nz instead.
+The form posts to Web3Forms using the access key in `contact.html` (a public key, safe to publish).
+The recipient address is set in the Web3Forms dashboard.
 
 ## Editing
 
