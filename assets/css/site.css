@@ -4,6 +4,7 @@
   --navy-deep: #12305f;
   --ink: #0f1b2d;
   --cyan: #00A0E0;
+  --cyan-text: #00719F; /* cyan darkened to pass AA contrast for text on white */
   --text: #1A1A2E;
   --muted: #5a6478;
   --line: #e3e8f0;
@@ -45,11 +46,14 @@ p { margin: 0 0 1em; }
 .eyebrow {
   display: inline-block;
   font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--cyan); margin-bottom: 14px;
+  color: var(--cyan-text); margin-bottom: 14px;
 }
 .lead { font-size: 1.15rem; color: var(--muted); }
 .skip-link { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
 .skip-link:focus { left: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+.btn:focus-visible, .nav a:focus-visible { outline-offset: 3px; border-radius: 999px; }
 
 /* Buttons */
 .btn {
@@ -254,7 +258,7 @@ a.card:hover .more svg { transform: translateX(3px); }
   display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; color: #fff; margin-bottom: 18px;
   background: linear-gradient(135deg, var(--navy), var(--cyan));
 }
-.founder .role { color: var(--cyan); font-weight: 650; font-size: .95rem; margin: -6px 0 14px; }
+.founder .role { color: var(--cyan-text); font-weight: 650; font-size: .95rem; margin: -6px 0 14px; }
 .commitment { border-left: 4px solid var(--cyan); padding: 6px 0 6px 24px; }
 
 /* Contact */
@@ -297,7 +301,7 @@ a.contact-item:hover { border-color: #bfe3f6; transform: translateY(-2px); color
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
 @media (max-width: 880px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
 .footer-logo { height: 38px; width: auto; filter: brightness(0) invert(1); margin-bottom: 18px; }
-.site-footer h4 { color: #fff; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 16px; }
+.site-footer .footer-h { color: #fff; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 16px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .site-footer a { color: rgba(255,255,255,.8); text-decoration: none; }
 .site-footer a:hover { color: #7fd6f7; }
