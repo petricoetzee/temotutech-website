@@ -1,0 +1,71 @@
+// Te Motu Technologies — site behaviour
+(function () {
+  // Mobile navigation
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  // Header shadow once the page scrolls
+  var header = document.querySelector('.site-header');
+  var onScroll = function () { if (header) header.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Current year in the footer
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // Fade sections in as they scroll into view
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Contact form: sends through Formspree once the form ID is set.
+  // Until then it falls back to opening an email to support@temotutech.co.nz.
+  var form = document.getElementById('contact-form');
+  if (form) {
+    var status = form.querySelector('.form-status');
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (form.querySelector('[name="_gotcha"]').value) return; // spam trap
+      var data = new FormData(form);
+      var action = form.getAttribute('action') || '';
+      var button = form.querySelector('button[type="submit"]');
+
+      if (action.indexOf('YOUR_FORM_ID') !== -1) {
+        var subject = 'Website enquiry: ' + (data.get('topic') || 'General');
+        var body = 'Name: ' + data.get('name') + '\nEmail: ' + data.get('email') +
+          '\nPhone: ' + (data.get('phone') || '') + '\n\n' + data.get('message');
+        window.location.href = 'mailto:support@temotutech.co.nz?subject=' +
+          encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        return;
+      }
+
+      button.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+      fetch(action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('send failed');
+          form.reset();
+          status.className = 'form-status ok';
+          status.textContent = 'Thanks, your message is on its way. We will be in touch shortly.';
+        })
+        .catch(function () {
+          status.className = 'form-status err';
+          status.innerHTML = 'Sorry, that did not send. Please call <a href="tel:+64274733118">027 473 3118</a> or email <a href="mailto:support@temotutech.co.nz">support@temotutech.co.nz</a>.';
+        })
+        .finally(function () { button.disabled = false; });
+    });
+  }
+})();
