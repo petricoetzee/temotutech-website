@@ -311,3 +311,8 @@ a.contact-item:hover { border-color: #bfe3f6; transform: translateY(-2px); color
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .card, .contact-item { transition: none; }
 }
+.quote figcaption .avatar {
+  width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--navy), var(--cyan));
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px #d6ecf9;
+}
