@@ -330,3 +330,18 @@ a.contact-item:hover { border-color: #bfe3f6; transform: translateY(-2px); color
   font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--navy), var(--cyan));
   box-shadow: 0 0 0 4px #fff, 0 0 0 6px #d6ecf9;
 }
+
+/* "More" toggle on a service (native <details>, works without JavaScript) */
+.more { margin-top: 4px; }
+.more summary {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;
+  font-weight: 650; color: var(--navy); padding: 8px 18px; border: 2px solid var(--navy); border-radius: 999px;
+  transition: background .2s ease, color .2s ease;
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary:hover { background: var(--navy); color: #fff; }
+.more summary .chev { width: 16px; height: 16px; transform: rotate(90deg); transition: transform .2s ease; }
+.more[open] summary .chev { transform: rotate(-90deg); }
+.more .less-label, .more[open] .more-label { display: none; }
+.more[open] .less-label { display: inline; }
+.more .more-body { margin-top: 20px; }

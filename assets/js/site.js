@@ -22,6 +22,16 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Open a "More" section when the page is reached through its anchor (e.g. /services#websites)
+  var openFromHash = function () {
+    if (!location.hash) return;
+    var target = document.getElementById(location.hash.slice(1));
+    var more = target && target.querySelector('details.more');
+    if (more) more.open = true;
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+
   // Current year in the footer
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
